@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>renaissance.computer</title>
 <style>
+  @font-face {
+    font-family: 'Commit Mono';
+    src: url('assets/CommitMono-400-Regular.otf');
+    font-weight: 400;
+  }
+
+  @font-face {
+    font-family: 'Commit Mono';
+    src: url('assets/CommitMono-700-Regular.otf');
+    font-weight: 700;
+  }
+
   * {
     padding: 0;
     margin: 0;
@@ -12,14 +24,91 @@
   }
 
   html {
-    background: #121113;
+    background: linear-gradient(rgba(18, 17, 19, 0.85), rgba(18, 17, 19, 0.85)), url('assets/bg.jpeg') center / cover no-repeat fixed;
     color: white;
-    font-family: monospace;
+    font-family: 'Commit Mono', monospace;
   }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  header, section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  pre {
+    background: #232323;
+    padding: 1rem;
+    font-size: 0.95rem;
+    line-height: 2;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 1rem;
+    font-size: 0.8rem;
+    color: #777;
+  }
+
+  footer a {
+    color: inherit;
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    li {
+      font-size: 0.85rem;
+    }
+
+    pre {
+      font-size: 0.7rem;
+    }
+  }
+
 </style>
 </head>
 <body>
-  <h1>renaissance.computer</h1>
-  <h4>The unofficial upload server for #technicalrenaissance</h4>
+  <header>
+    <h1>renaissance.computer</h1>
+    <h3>The unofficial upload server for #technicalrenaissance</h3>
+  </header>
+  <section>
+    <ol>
+      <li>Join #technicalrenaissance and send your ssh pubkey to get authorized</li>
+      <li>Upload with a variety of ssh tools</li>
+      <li>Files are served at renaissance.computer/&lt;filename&gt; and last 3 hours</li>
+    </ol>
+    <pre><code>scp my-file.png up@renaissance.computer:
+rsync -avh my-file.png up@renaissance.computer:
+sftp up@renaissance.computer</code></pre>
+  </section>
+  <footer>
+    <a href="https://joshblais.com/community/">#technicalrenaissance</a>
+  </footer>
 </body>
 </html>
